@@ -21,7 +21,7 @@ jobs:
   # required check is `Chart / Chart`. Decision records 0005 and 0006.
   chart:
     name: Chart
-    uses: zimmertr/yggdrasil/.github/workflows/chart.yml@f07ae32a245ebbe8d0c5185c1c3409ff8eb9f493 # v3.1.11
+    uses: zimmertr/yggdrasil/.github/workflows/chart.yml@8fd09ebb8df302082af843f3ef3d6627e4ee4235 # v3.2.0
     permissions:
       contents: read
     with:
