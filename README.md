@@ -1,5 +1,7 @@
 # bluebird-helm
 
+<img src="docs/images/icon.svg" alt="" width="96">
+
 Helm chart for [Bluebird](https://github.com/zimmertr/bluebird), published as an OCI artifact to GHCR.
 
 - **Chart:** [`charts/bluebird`](./charts/bluebird). See its [README](./charts/bluebird/README.md) for values and usage.
