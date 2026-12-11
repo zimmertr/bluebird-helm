@@ -24,5 +24,5 @@ File issues with the `create-issue` skill from zimmertr/ai-config: the two-sente
 
 - Work in a fresh clone in the session's scratchpad, never in TJ's checkout. Branch from the latest `origin/main`.
 - Everything reaches main through a squash-merged PR. Never push to main.
-- CI runs on zimmertr/yggdrasil's `pr-title`, `lint`, `chart` and `release` modules, pinned by commit SHA with the version beside it. Renovate bumps the pin as soon as a release ships.
+- CI runs on zimmertr/yggdrasil's `pr-title`, `lint`, `chart`, `release` and `scorecard` modules, pinned by commit SHA with the version beside it. Renovate bumps the pin as soon as a release ships.
 - Actions are pinned to commit SHAs with the version in a comment. Helm's version is the one yggdrasil's modules install; no workflow here installs it.
