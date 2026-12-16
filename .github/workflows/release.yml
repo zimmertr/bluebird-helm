@@ -27,7 +27,7 @@ permissions: {}
 jobs:
   release:
     name: Release
-    uses: zimmertr/yggdrasil/.github/workflows/release.yml@510f8cb777c74e506a078ed2337fff9c40e67c5b # v3.2.6
+    uses: zimmertr/yggdrasil/.github/workflows/release.yml@d631ec148cf6605e291fde149a643de02fbfcaa2 # v3.2.7
     permissions:
       contents: write # the tag and release
       packages: write # the chart, pushed to oci://ghcr.io/zimmertr
