@@ -93,7 +93,7 @@ extraEnv:
   - name: RATE_LIMIT_AVALANCHE_BURST
     value: "30"
   - name: AVALANCHE_CACHE_TTL_S
-    value: "1800"
+    value: "300"
   - name: AVALANCHE_RETRY_AFTER_FAILURE_S
     value: "60"
   - name: RATE_LIMIT_CLOSURES_PER_MINUTE

@@ -176,7 +176,7 @@ tuned. Deploying the defaults unchanged is a no-op for behavior.
 | `SMOKE_RETRY_AFTER_FAILURE_S` | `60` | How long a failed smoke refresh suppresses the next attempt. Same contract as the wildfire twin above |
 | `RATE_LIMIT_AVALANCHE_PER_MINUTE` | `90` | Per-client-address `GET /api/avalanche` requests per minute; `0` disables. As loose as the wildfire bucket and for the same reason: it answers from a snapshot the pod already holds and reaches no upstream |
 | `RATE_LIMIT_AVALANCHE_BURST` | `30` | Avalanche danger requests an idle client may send back-to-back |
-| `AVALANCHE_CACHE_TTL_S` | `1800` | How long a fetched copy of avalanche.org's zones counts as current, which bounds how far behind a newly published forecast the layer can be. Past it the snapshot is still served, with a refresh running behind the request |
+| `AVALANCHE_CACHE_TTL_S` | `300` | How long a fetched copy of avalanche.org's zones counts as current. A center's ratings end the minute its next ones start, so this bounds how long its zones stand unrated in between. Past it the snapshot is still served, with a refresh running behind the request |
 | `AVALANCHE_RETRY_AFTER_FAILURE_S` | `60` | How long a failed avalanche refresh suppresses the next attempt. Same contract as the wildfire twin above |
 | `RATE_LIMIT_CLOSURES_PER_MINUTE` | `90` | Per-client-address `GET /api/closures` requests per minute; `0` disables. As loose as the wildfire bucket and for the same reason: it answers from a snapshot the pod already holds and reaches no upstream, and the two closure overlays refetch on every pan |
 | `RATE_LIMIT_CLOSURES_BURST` | `30` | Closure requests an idle client may send back-to-back |
