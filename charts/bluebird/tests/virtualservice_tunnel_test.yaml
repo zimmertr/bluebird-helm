@@ -66,6 +66,7 @@ tests:
               - {uri: {prefix: /api/wildfires}, headers: {x-forwarded-for: *tunnel-peer}, gateways: [bluebird]}
               - {uri: {prefix: /api/fire-activity}, headers: {x-forwarded-for: *tunnel-peer}, gateways: [bluebird]}
               - {uri: {prefix: /api/smoke}, headers: {x-forwarded-for: *tunnel-peer}, gateways: [bluebird]}
+              - {uri: {prefix: /api/avalanche}, headers: {x-forwarded-for: *tunnel-peer}, gateways: [bluebird]}
               - {uri: {prefix: /api/closures}, headers: {x-forwarded-for: *tunnel-peer}, gateways: [bluebird]}
               - {uri: {prefix: /api/config}, headers: {x-forwarded-for: *tunnel-peer}, gateways: [bluebird]}
               - {uri: {prefix: /api/landmarks}, headers: {x-forwarded-for: *tunnel-peer}, gateways: [bluebird]}
@@ -91,6 +92,7 @@ tests:
               - {uri: {prefix: /api/wildfires}, gateways: [bluebird]}
               - {uri: {prefix: /api/fire-activity}, gateways: [bluebird]}
               - {uri: {prefix: /api/smoke}, gateways: [bluebird]}
+              - {uri: {prefix: /api/avalanche}, gateways: [bluebird]}
               - {uri: {prefix: /api/closures}, gateways: [bluebird]}
               - {uri: {prefix: /api/config}, gateways: [bluebird]}
               - {uri: {prefix: /api/landmarks}, gateways: [bluebird]}

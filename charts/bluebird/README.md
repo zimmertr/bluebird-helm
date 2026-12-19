@@ -174,6 +174,10 @@ tuned. Deploying the defaults unchanged is a no-op for behavior.
 | `RATE_LIMIT_SMOKE_BURST` | `30` | Smoke requests an idle client may send back-to-back |
 | `SMOKE_CACHE_TTL_S` | `1800` | How long a fetched NOAA HMS smoke analysis counts as current. Longer than the wildfire TTL because HMS publishes about twice a day, so this bounds how soon a new pass is seen rather than how stale the answer is. Past it the snapshot is still served, with a refresh running behind the request |
 | `SMOKE_RETRY_AFTER_FAILURE_S` | `60` | How long a failed smoke refresh suppresses the next attempt. Same contract as the wildfire twin above |
+| `RATE_LIMIT_AVALANCHE_PER_MINUTE` | `90` | Per-client-address `GET /api/avalanche` requests per minute; `0` disables. As loose as the wildfire bucket and for the same reason: it answers from a snapshot the pod already holds and reaches no upstream |
+| `RATE_LIMIT_AVALANCHE_BURST` | `30` | Avalanche danger requests an idle client may send back-to-back |
+| `AVALANCHE_CACHE_TTL_S` | `1800` | How long a fetched copy of avalanche.org's zones counts as current, which bounds how far behind a newly published forecast the layer can be. Past it the snapshot is still served, with a refresh running behind the request |
+| `AVALANCHE_RETRY_AFTER_FAILURE_S` | `60` | How long a failed avalanche refresh suppresses the next attempt. Same contract as the wildfire twin above |
 | `RATE_LIMIT_CLOSURES_PER_MINUTE` | `90` | Per-client-address `GET /api/closures` requests per minute; `0` disables. As loose as the wildfire bucket and for the same reason: it answers from a snapshot the pod already holds and reaches no upstream, and the two closure overlays refetch on every pan |
 | `RATE_LIMIT_CLOSURES_BURST` | `30` | Closure requests an idle client may send back-to-back |
 | `CLOSURE_CACHE_TTL_S` | `1800` | How long a fetched Forest Service closure-order snapshot (Regions 3, 4 and 6) counts as current. Closure orders are edited by hand a few times a week, so a refresh every 30 minutes is eleven upstream queries the feed will not have changed between. Past it the snapshot is still served, with a refresh running behind the request |

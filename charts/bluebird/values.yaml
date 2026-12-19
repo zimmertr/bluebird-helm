@@ -88,6 +88,14 @@ extraEnv:
     value: "1800"
   - name: SMOKE_RETRY_AFTER_FAILURE_S
     value: "60"
+  - name: RATE_LIMIT_AVALANCHE_PER_MINUTE
+    value: "90"
+  - name: RATE_LIMIT_AVALANCHE_BURST
+    value: "30"
+  - name: AVALANCHE_CACHE_TTL_S
+    value: "1800"
+  - name: AVALANCHE_RETRY_AFTER_FAILURE_S
+    value: "60"
   - name: RATE_LIMIT_CLOSURES_PER_MINUTE
     value: "90"
   - name: RATE_LIMIT_CLOSURES_BURST
@@ -124,8 +132,8 @@ extraEnv:
   - name: SERVICE_WORKER
     value: ""
 # The shared cache (bluebird#760): one PostgreSQL with PostGIS holding every
-# OpenStreetMap peak, lake, trailhead and crag, the wildfire, closure and smoke
-# snapshots, and the counters behind the rate limits, so every pod reads the
+# OpenStreetMap peak, lake, trailhead and crag, the wildfire, closure, smoke
+# and avalanche snapshots, and the counters behind the rate limits, so every pod reads the
 # same copy instead of asking the upstreams for its own. Everything under this
 # key except the three settings below is the CloudNativePG `cluster` chart's
 # own values (https://github.com/cloudnative-pg/charts). The operator must
@@ -445,6 +453,7 @@ ingress:
     - /api/wildfires
     - /api/fire-activity
     - /api/smoke
+    - /api/avalanche
     - /api/closures
     - /api/config
     - /api/landmarks
